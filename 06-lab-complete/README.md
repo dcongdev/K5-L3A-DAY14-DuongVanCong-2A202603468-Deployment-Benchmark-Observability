@@ -84,9 +84,10 @@ Script tự khởi động agent của bạn, gọi API thật, build và chạy
 ```bash
 pip install -r requirements.txt
 cp .env.example .env
+# Đặt AGENT_API_KEY=dev-key trong .env để chạy các lệnh ví dụ dưới đây.
 
-# Chạy nhanh không cần Docker (cần Redis riêng nếu muốn test rate limit thật)
-AGENT_API_KEY=dev-key uvicorn app.main:app --reload
+# Hoặc chạy với Redis riêng trên máy, thay cho Docker Compose:
+# uvicorn app.main:app --reload --env-file .env
 
 # Chạy cả agent + redis
 docker compose up --build
@@ -121,9 +122,9 @@ python check_production_ready.py --public-url https://your-app.railway.app   # t
 ```bash
 npm i -g @railway/cli
 railway login
-railway init
-railway variables set AGENT_API_KEY=your-secret-key
-railway up
+railway link          # chọn service agent trong project đã có Redis
+# Đặt AGENT_API_KEY và REDIS_URL trong Variables của service agent.
+railway up . --path-as-root
 railway domain        # nhận public URL
 ```
 

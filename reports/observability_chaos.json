@@ -1,0 +1,72 @@
+{
+  "A_B": {
+    "AgentHighErrorRate": {
+      "seconds": 93.8,
+      "activeAt": "2026-11-30T13:34:42.401817116Z",
+      "value": "1.966019417475728e-01"
+    },
+    "AgentHighLatencyP95": {
+      "seconds": 149.0,
+      "activeAt": "2026-11-30T13:34:37.401817116Z",
+      "value": "1.8978365384615383e+00"
+    }
+  },
+  "slow": {
+    "trace_id": "c0d0da503d7fc2e70c7e8fe6a7c12060",
+    "total_ms": 1727.121486,
+    "span": "chat mock-llm-small",
+    "span_ms": 1698.355908,
+    "events": [
+      null
+    ],
+    "log": "{\"ts\":\"2026-11-30T20:36:40.018102+07:00\",\"level\":\"INFO\",\"service\":\"observable-agent\",\"instance\":\"cb2f832cfba1\",\"event\":\"llm_call\",\"trace_id\":\"c0d0da503d7fc2e70c7e8fe6a7c12060\",\"span_id\":\"fedf1f5da40b9797\",\"request_id\":\"d4220db76edf\",\"model\":\"mock-llm-small\",\"agent_version\":\"v2\",\"input_tokens\":95,\"output_tokens\":55,\"cost_usd\":4.7E-05,\"llm_ms\":1697.9}"
+  },
+  "error": {
+    "trace_id": "bd9cbce9081297e9357135009be640ab",
+    "total_ms": 112.856465,
+    "span": "chat mock-llm-small",
+    "span_ms": 93.343898,
+    "events": [
+      "exception"
+    ],
+    "log": "{\"ts\":\"2026-11-30T20:36:50.059327+07:00\",\"level\":\"INFO\",\"service\":\"observable-agent\",\"instance\":\"cb2f832cfba1\",\"event\":\"llm_error\",\"trace_id\":\"bd9cbce9081297e9357135009be640ab\",\"span_id\":\"77261edaaa0d910f\",\"request_id\":\"1628f6aac609\",\"error\":\"Upstream LLM error: 503 Service Unavailable (mock)\"}"
+  },
+  "C_before": [
+    null
+  ],
+  "C_D": {
+    "AgentInstanceDown": {
+      "seconds": 40.3,
+      "activeAt": "2026-11-30T13:37:37.401817116Z",
+      "value": "0e+00"
+    },
+    "LLMCostBurnRateHigh": {
+      "seconds": 164.9,
+      "activeAt": "2026-11-30T13:37:47.571501534Z",
+      "value": "7.838363070925406e+00"
+    }
+  },
+  "D_up_targets": [
+    {
+      "instance": "172.20.0.8:8000",
+      "up": "1"
+    },
+    {
+      "instance": "172.20.0.7:8000",
+      "up": "0"
+    },
+    {
+      "instance": "172.20.0.9:8000",
+      "up": "1"
+    }
+  ],
+  "E": {
+    "versions": [
+      "v1"
+    ],
+    "retrieval": [],
+    "firing": [
+      "LLMCostBurnRateHigh"
+    ]
+  }
+}
